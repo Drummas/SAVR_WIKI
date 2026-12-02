@@ -129,6 +129,35 @@ export async function writeFile(options: {
   });
 }
 
+export async function fileExists(token: string, repo: string, path: string, branch: string) {
+  try {
+    await request(token, `/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`);
+    return true;
+  } catch (error) {
+    if (error instanceof GitHubError && error.status === 404) return false;
+    throw error;
+  }
+}
+
+/**
+ * Commits a new binary file (already base64-encoded). No `sha` is sent, so GitHub
+ * rejects the call if the path already exists — check with `fileExists` first.
+ */
+export async function writeBase64File(options: {
+  token: string;
+  repo: string;
+  branch: string;
+  path: string;
+  base64: string;
+  message: string;
+}) {
+  const { token, repo, branch, path, base64, message } = options;
+  await request(token, `/repos/${repo}/contents/${path}`, {
+    method: "PUT",
+    body: JSON.stringify({ message, content: base64, branch }),
+  });
+}
+
 export async function deleteFile(options: {
   token: string;
   repo: string;

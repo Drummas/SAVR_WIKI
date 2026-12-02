@@ -79,28 +79,28 @@ const collections = [
   {
     name: "Event calendar",
     description: "Dates, categories, overlap links and source labels.",
-    href: "/admin/cms/#/collections/calendar",
+    href: "/admin/studio/?collection=calendar",
     icon: CalendarDays,
     accent: "text-primary",
   },
   {
     name: "Image library",
     description: "Upload screenshots, add captions, categories and tags.",
-    href: "/admin/cms/#/collections/gallery",
+    href: "/admin/studio/?collection=gallery",
     icon: Images,
     accent: "text-cyan-300",
   },
   {
     name: "FAQ archive",
     description: "Questions, answers, categories and searchable tags.",
-    href: "/admin/cms/#/collections/faq",
+    href: "/admin/studio/?collection=faq",
     icon: FileText,
     accent: "text-warning",
   },
   {
     name: "Alliance identity",
     description: "Alliance name, server, links, stats and disclaimer.",
-    href: "/admin/cms/#/collections/settings",
+    href: "/admin/studio/?collection=settings",
     icon: Settings,
     accent: "text-slate-300",
   },
@@ -123,7 +123,7 @@ export default function AdminPage() {
       <PageHeader
         eyebrow="Alliance command console · restricted"
         title="Content operations"
-        description="Edit pages, upload screenshots, replace imagery, update event schedules and manage FAQ entries. The studio commits content to Git and triggers a rebuild — no code editing required for day-to-day updates."
+        description="Edit pages and JSON records, replace imagery, update event schedules and manage FAQ entries. The studio commits content to Git and triggers a rebuild — no code editing required for day-to-day updates."
         crumbs={[{ label: "Admin" }]}
       >
         <div className="flex flex-wrap gap-2">
@@ -133,7 +133,7 @@ export default function AdminPage() {
           <Badge variant="secondary">
             <Database className="size-3" /> Git-backed content
           </Badge>
-          <Badge variant="outline">Decap CMS v3</Badge>
+          <Badge variant="outline">Studio + Decap CMS</Badge>
         </div>
       </PageHeader>
 
@@ -148,7 +148,7 @@ export default function AdminPage() {
             { label: "FAQ answers", value: counts.faq, href: "/faq/" },
             { label: "Gallery images", value: counts.gallery, href: "/gallery/" },
             { label: "Indexed entries", value: 112, href: "/search/" },
-            { label: "Server identity", value: "1", href: "/admin/cms/#/collections/settings" },
+            { label: "Server identity", value: "1", href: "/admin/studio/?collection=settings" },
           ].map((stat) => (
             <Link
               key={stat.label}
@@ -171,11 +171,12 @@ export default function AdminPage() {
             <Wrench className="mt-0.5 size-4 shrink-0 text-warning" />
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-warning">
-                One-time production setup required
+                The studio publishes every collection
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Local editing works immediately with <code className="text-primary">npm run decap</code>.
-                Production publishing needs the GitHub repository and OAuth details in{" "}
+                A GitHub token with Contents: Read and write publishes events, guides, strategies,
+                notes, calendar entries, gallery records, FAQ answers and alliance settings. Decap is
+                optional now; the studio uploads images too. Its settings live in{" "}
                 <code className="text-primary">public/admin/cms/config.yml</code>.
               </p>
             </div>
@@ -315,7 +316,7 @@ export default function AdminPage() {
           <div className="rounded-md border border-border/70 bg-card/40 p-5">
             <p className="eyebrow mb-2">Production setup</p>
             <h2 className="font-display text-2xl uppercase tracking-wide text-foreground">
-              Decap CMS checklist
+              Decap CMS (optional) checklist
             </h2>
             <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-muted-foreground">
               {[

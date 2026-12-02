@@ -19,7 +19,7 @@ export default function StudioPage() {
       <PageHeader
         eyebrow="Command console · restricted"
         title="Content studio"
-        description="Publish a guide, retire an outdated event file or drop a one-line field note without touching a repository by hand. Every save is a commit; the site rebuilds from it."
+        description="Publish a guide, retire an event file, drop a field note, fix a calendar entry or update an FAQ answer — every collection in one place, without touching a repository by hand. Every save is a commit; the site rebuilds from it."
         crumbs={[{ label: "Admin", href: "/admin/" }, { label: "Studio" }]}
       >
         <div className="flex flex-wrap items-center gap-2">

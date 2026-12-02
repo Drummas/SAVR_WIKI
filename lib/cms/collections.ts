@@ -3,13 +3,29 @@ import { eventCategories, guideCategories, strategyCategories } from "@/lib/navi
 /**
  * Studio collection definitions.
  *
- * The field list drives both the editor form and the defaults for a new file.
- * Frontmatter keys that are not listed here are preserved on save, so a
- * template-specific block (walkthrough steps, rewards, metrics) is never lost
- * just because the studio does not render a widget for it.
+ * Two families share one editor:
+ *
+ * - `mdx` — one file per entry in a folder, frontmatter plus a Markdown body.
+ * - `json` — one file holding an array of records (`listKey`), or a single
+ *   settings document when `listKey` is omitted.
+ *
+ * The field list drives the form and the defaults for a new entry. Keys the
+ * schema does not list are preserved on save, so a template-specific block
+ * (walkthrough steps, rewards, metrics) is never lost because the studio has no
+ * widget for it.
  */
 
-export type CollectionId = "events" | "guides" | "strategies" | "notes";
+export type CollectionId =
+  | "events"
+  | "guides"
+  | "strategies"
+  | "notes"
+  | "faq"
+  | "calendar"
+  | "gallery"
+  | "settings";
+
+export type CollectionKind = "mdx" | "json";
 
 export type FieldType =
   | "text"
@@ -18,7 +34,9 @@ export type FieldType =
   | "number"
   | "boolean"
   | "select"
-  | "date";
+  | "date"
+  | "datetime"
+  | "records";
 
 export interface FieldDef {
   name: string;
@@ -29,22 +47,76 @@ export interface FieldDef {
   placeholder?: string;
   /** Short metadata fields share a two-column row. */
   compact?: boolean;
+  /** Renders an upload button that fills the field with the committed image path. */
+  uploadImage?: boolean;
+  /** Sub-fields for a `records` field. */
+  fields?: FieldDef[];
 }
 
 export interface CollectionDef {
   id: CollectionId;
+  kind: CollectionKind;
   label: string;
   singular: string;
-  folder: string;
-  route: string;
-  description: string;
+  /** Folder for MDX collections, file path for JSON collections. */
+  path: string;
   fields: FieldDef[];
   defaults: Record<string, unknown>;
+  /** JSON: the key holding the record array. Omit for a single document. */
+  listKey?: string;
+  /** JSON: field holding the stable id (anchors, overlap links). */
+  idField?: string;
+  /** JSON: field shown as the row label. */
+  labelField?: string;
+  /** `false` for single-document collections that can only be edited. */
+  creatable?: boolean;
 }
 
 export const NOTE_KINDS = ["Article", "Tip", "Announcement"] as const;
 const DIFFICULTIES = ["Beginner", "Intermediate", "Advanced"] as const;
 const EVENT_STATUSES = ["verified", "community", "template"] as const;
+
+export const CALENDAR_CATEGORIES = [
+  "Alliance Events",
+  "Survival Battle",
+  "Alliance vs Alliance",
+  "State Events",
+  "Resource Events",
+  "Hero Events",
+  "Plague Events",
+] as const;
+
+export const CALENDAR_SOURCES = [
+  "Alliance leadership",
+  "In-game screen",
+  "Community guide",
+  "Planning template",
+] as const;
+
+export const GALLERY_CATEGORIES = [
+  "Events",
+  "Heroes",
+  "Troops",
+  "Buildings",
+  "Research",
+  "Alliance Activities",
+  "Strategies",
+  "Battle Reports",
+] as const;
+
+export const FAQ_CATEGORIES = [
+  "General Questions",
+  "Events",
+  "Alliance vs Alliance",
+  "Survival Battle",
+  "Heroes",
+  "Resources",
+  "Research",
+  "Battle Strategy",
+] as const;
+
+const slugHint = "Lowercase words separated by hyphens. Used in links, so it must stay stable.";
+const tagField: FieldDef = { name: "tags", label: "Tags", type: "lines", hint: "One per line." };
 
 const baseFields: FieldDef[] = [
   { name: "title", label: "Title", type: "text", placeholder: "Short, specific title" },
@@ -63,17 +135,16 @@ const baseFields: FieldDef[] = [
   },
   { name: "order", label: "Sort order", type: "number", compact: true, hint: "Lower sorts first." },
   { name: "featured", label: "Featured", type: "boolean", compact: true },
-  { name: "tags", label: "Tags", type: "lines", hint: "One per line." },
+  tagField,
 ];
 
 export const COLLECTIONS: CollectionDef[] = [
   {
     id: "events",
+    kind: "mdx",
     label: "Event files",
     singular: "Event",
-    folder: "content/events",
-    route: "/events/",
-    description: "Objectives, phases, rewards and checklists for a recurring event.",
+    path: "content/events",
     fields: [
       ...baseFields,
       { name: "category", label: "Category", type: "select", options: eventCategories, compact: true },
@@ -108,17 +179,21 @@ export const COLLECTIONS: CollectionDef[] = [
   },
   {
     id: "guides",
+    kind: "mdx",
     label: "Field guides",
     singular: "Guide",
-    folder: "content/guides",
-    route: "/guides/",
-    description: "Progression, economy and combat manuals with priorities and steps.",
+    path: "content/guides",
     fields: [
       ...baseFields,
       { name: "category", label: "Category", type: "select", options: guideCategories, compact: true },
       { name: "difficulty", label: "Difficulty", type: "select", options: DIFFICULTIES, compact: true },
       { name: "readingTime", label: "Reading time", type: "text", compact: true, placeholder: "8 min" },
-      { name: "overview", label: "Overview", type: "textarea", hint: "The paragraph under the title on the guide page." },
+      {
+        name: "overview",
+        label: "Overview",
+        type: "textarea",
+        hint: "The paragraph under the title on the guide page.",
+      },
       { name: "priorities", label: "Priorities", type: "lines" },
       { name: "actions", label: "Recommended actions", type: "lines" },
       { name: "tips", label: "Tips", type: "lines" },
@@ -141,11 +216,10 @@ export const COLLECTIONS: CollectionDef[] = [
   },
   {
     id: "strategies",
+    kind: "mdx",
     label: "Strategy briefs",
     singular: "Strategy",
-    folder: "content/strategies",
-    route: "/strategies/",
-    description: "Objectives, actions, metrics and failure modes for alliance play.",
+    path: "content/strategies",
     fields: [
       ...baseFields,
       { name: "category", label: "Category", type: "select", options: strategyCategories, compact: true },
@@ -176,11 +250,10 @@ export const COLLECTIONS: CollectionDef[] = [
   },
   {
     id: "notes",
+    kind: "mdx",
     label: "Field notes",
     singular: "Note",
-    folder: "content/notes",
-    route: "/notes/",
-    description: "Short dated entries: tips, corrections, patch notes and announcements.",
+    path: "content/notes",
     fields: [
       ...baseFields,
       { name: "kind", label: "Kind", type: "select", options: NOTE_KINDS, compact: true },
@@ -196,6 +269,121 @@ export const COLLECTIONS: CollectionDef[] = [
       tags: [],
     },
   },
+  {
+    id: "faq",
+    kind: "json",
+    label: "FAQ archive",
+    singular: "Answer",
+    path: "content/faq/faq.json",
+    listKey: "items",
+    idField: "id",
+    labelField: "question",
+    fields: [
+      { name: "question", label: "Question", type: "text" },
+      {
+        name: "answer",
+        label: "Answer",
+        type: "textarea",
+        hint: "Plain text. Two or three sentences is usually enough.",
+      },
+      { name: "id", label: "ID", type: "text", compact: true, hint: `${slugHint} Also the /faq/#anchor.` },
+      { name: "category", label: "Category", type: "select", options: FAQ_CATEGORIES, compact: true },
+      tagField,
+    ],
+    defaults: { category: "General Questions", tags: [] },
+  },
+  {
+    id: "calendar",
+    kind: "json",
+    label: "Event calendar",
+    singular: "Entry",
+    path: "data/calendar-events.json",
+    listKey: "events",
+    idField: "id",
+    labelField: "title",
+    fields: [
+      { name: "title", label: "Title", type: "text" },
+      {
+        name: "start",
+        label: "Start",
+        type: "datetime",
+        hint: "A UTC instant such as 2026-10-19T00:00:00Z. The site re-labels it for each visitor.",
+      },
+      { name: "end", label: "End (optional)", type: "datetime" },
+      { name: "description", label: "Description", type: "textarea" },
+      { name: "id", label: "ID", type: "text", compact: true, hint: `${slugHint} Example: ava-2026-10-19.` },
+      { name: "category", label: "Category", type: "select", options: CALENDAR_CATEGORIES, compact: true },
+      { name: "source", label: "Source", type: "select", options: CALENDAR_SOURCES, compact: true },
+      { name: "phase", label: "Phase label", type: "text", compact: true },
+      {
+        name: "overlapWith",
+        label: "Overlaps with IDs",
+        type: "lines",
+        hint: "One calendar entry ID per line.",
+      },
+      { name: "href", label: "Detail page", type: "text", placeholder: "/events/survival-battle/" },
+    ],
+    defaults: { category: "Alliance Events", source: "Community guide", overlapWith: [] },
+  },
+  {
+    id: "gallery",
+    kind: "json",
+    label: "Image library",
+    singular: "Image",
+    path: "data/gallery.json",
+    listKey: "images",
+    idField: "id",
+    labelField: "title",
+    fields: [
+      { name: "title", label: "Title", type: "text" },
+      {
+        name: "src",
+        label: "Image path",
+        type: "text",
+        placeholder: "/images/gallery/example.webp",
+        uploadImage: true,
+        hint: "Pick a screenshot to commit it to public/images/uploads, which fills this path and sets Width and Height from the file. Or type the path of a file already in /public, and set the size by hand.",
+      },
+      { name: "category", label: "Category", type: "select", options: GALLERY_CATEGORIES, compact: true },
+      { name: "id", label: "ID", type: "text", compact: true, hint: slugHint },
+      { name: "width", label: "Width", type: "number", compact: true },
+      { name: "height", label: "Height", type: "number", compact: true },
+      { name: "description", label: "Description", type: "textarea" },
+      tagField,
+      { name: "credit", label: "Credit", type: "text", hint: "Who captured the screenshot." },
+    ],
+    defaults: { category: "Events", width: 1600, height: 900, tags: [] },
+  },
+  {
+    id: "settings",
+    kind: "json",
+    label: "Alliance identity",
+    singular: "Settings",
+    path: "data/site.json",
+    creatable: false,
+    fields: [
+      { name: "allianceName", label: "Alliance name", type: "text" },
+      { name: "callsign", label: "Callsign", type: "text", compact: true, hint: "Short form in the header and manifest." },
+      { name: "server", label: "Server label", type: "text", compact: true },
+      { name: "serverLaunch", label: "Server launch", type: "date", compact: true },
+      { name: "updated", label: "Last updated", type: "date", compact: true },
+      { name: "tagline", label: "Tagline", type: "text" },
+      { name: "description", label: "Description", type: "textarea" },
+      { name: "discordUrl", label: "Discord URL", type: "text", compact: true },
+      { name: "contactEmail", label: "Contact email", type: "text", compact: true },
+      {
+        name: "stats",
+        label: "Hero stats",
+        type: "records",
+        fields: [
+          { name: "label", label: "Label", type: "text" },
+          { name: "value", label: "Value", type: "text" },
+        ],
+      },
+      { name: "disclaimer", label: "Disclaimer", type: "textarea" },
+    ],
+    defaults: {},
+  },
 ];
 
 export function getCollection(id: CollectionId): CollectionDef {
@@ -204,9 +392,11 @@ export function getCollection(id: CollectionId): CollectionDef {
   return found;
 }
 
-/** A file as loaded from GitHub. */
+/** A file (MDX entry or JSON record) as loaded from GitHub. */
 export interface CmsItem {
   collection: CollectionId;
+  kind: CollectionKind;
+  /** MDX: file name without extension. JSON: the record id. Settings: `settings`. */
   slug: string;
   path: string;
   sha: string;
@@ -219,7 +409,10 @@ export interface CmsItem {
 export interface CmsDraft {
   mode: "new" | "edit";
   collection: CollectionId;
+  /** Current identity: file name for MDX, record id for JSON. */
   slug: string;
+  /** Identity when the draft was opened, used to find the record on save. */
+  origin?: string;
   path: string;
   sha?: string;
   data: Record<string, unknown>;

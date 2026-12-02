@@ -77,8 +77,14 @@ it to work on a static host.
 3. Paste it in and connect. The studio derives its role from the repository
    permissions GitHub reports: `push`, `maintain` and `admin` all map to the
    studio's `admin` role today (`lib/cms/roles.ts`).
-4. Create, edit, delete, or flip a file between active and inactive. Inactive
-   entries stay in the repository but disappear from pages, search and the sitemap.
+4. Create, edit or delete entries in any collection, and flip an MDX file between
+   active and inactive. Inactive entries stay in the repository but disappear from
+   pages, search and the sitemap. Calendar, gallery, FAQ and alliance settings are
+   JSON files edited record by record; saving rewrites the file with a 2-space layout.
+5. **Upload image** in any MDX body commits the file to `public/images/uploads` (the
+   same folder as Decap's `media_folder`) and inserts the Markdown reference at the
+   cursor. Uploads are capped at 5 MB in the browser; the repository path is the only
+   storage involved.
 
 Optional public overrides, inlined at build time:
 

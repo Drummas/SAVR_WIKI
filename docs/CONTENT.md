@@ -380,9 +380,10 @@ published, so an empty collection leaves the navigation untouched.
 
 ### Content studio
 
-`/admin/studio/` edits events, guides, strategies and notes in place. Sign in with a
-GitHub token that has **Contents: Read and write** on the repository; the studio
-commits through the GitHub API and the host rebuilds.
+`/admin/studio/` edits every collection in place: events, guides, strategies and notes
+(MDX), plus the calendar, gallery and FAQ JSON files and the alliance settings. Sign
+in with a GitHub token that has **Contents: Read and write** on the repository; the
+studio commits through the GitHub API and the host rebuilds.
 
 - The field list for each collection lives in `lib/cms/collections.ts`. Add a field
   there and it appears in the editor form; keys the schema does not list are
@@ -390,13 +391,19 @@ commits through the GitHub API and the host rebuilds.
 - Set **Active** to false to unpublish without deleting. Unset or `active: true` is
   published. Inactive files are skipped by the page loaders, the search index and the
   sitemap, and their routes 404.
-- Slugs are file names: lowercase, hyphenated, stable. Changing a slug breaks
-  existing links, so retire the file and create a new one instead.
+- JSON collections are edited a record at a time. Saving reads the file, replaces that
+  record and writes it back, so other records and their field order are kept.
+- **Upload image** in a body commits the file to `public/images/uploads` and inserts the
+  Markdown reference at the cursor. Uploads commit immediately, even when the page itself
+  is not saved yet. Keep screenshots under 5 MB and free of personal data. The gallery
+  record's **Image path** field has the same button, writes the public path and sets
+  **Width** and **Height** from the file, so the lightbox keeps the real aspect ratio.
+- The record `id` is its identity (`/faq/#id`, calendar overlap links, gallery keys),
+  so changing it breaks existing links. Slugs and ids are lowercase and hyphenated.
 - Dates must stay quoted strings (`updated: "2026-12-02"`); the loader expects a
   string, and an unquoted date parses as a timestamp.
 
 ### Decap CMS
 
-Decap stays at `/admin/cms/` for the image library, calendar, gallery, FAQ and site
-settings, and for editors who want a full-screen form. It needs an OAuth proxy in
-production; see [docs/DEPLOYMENT.md](DEPLOYMENT.md).
+Decap is optional now that the studio covers every collection and handles image
+uploads. It needs an OAuth proxy in production; see [docs/DEPLOYMENT.md](DEPLOYMENT.md).
