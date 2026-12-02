@@ -3,10 +3,11 @@ import { ArrowUpRight, Mail, MessageSquare, ShieldCheck } from "lucide-react";
 
 import { BrandMark } from "@/components/brand-mark";
 import { footerNav } from "@/lib/navigation";
-import { getSiteConfig } from "@/lib/content";
+import { getNotes, getSiteConfig } from "@/lib/content";
 
 export function SiteFooter() {
   const site = getSiteConfig();
+  const hasNotes = getNotes().length > 0;
   return (
     <footer className="relative mt-20 border-t border-border/60 bg-ink">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
@@ -48,7 +49,9 @@ export function SiteFooter() {
                   {group.heading}
                 </p>
                 <ul className="space-y-2">
-                  {group.links.map((link) => (
+                  {group.links
+                    .filter((link) => hasNotes || link.href !== "/notes/")
+                    .map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}

@@ -63,7 +63,35 @@ This gives you Vercel's image optimisation pipeline but breaks plain-static host
 
 The site requires no Node runtime, no edge functions and no Workers adapter in its current configuration.
 
-## 5. Decap CMS production setup
+## 5. Content studio (integrated)
+
+The site ships its own studio at `/admin/studio/`. It has no server component: the
+browser talks to the GitHub Contents API with the editor's own token, so a save is
+a commit and the host performs its usual rebuild. Nothing extra needs deploying for
+it to work on a static host.
+
+1. Open `/admin/studio/` on the deployed site.
+2. Create a fine-grained GitHub token scoped to this repository with
+   **Repository permissions → Contents: Read and write**. The studio links to the
+   token page; the token stays in that tab's session storage.
+3. Paste it in and connect. The studio derives its role from the repository
+   permissions GitHub reports: `push`, `maintain` and `admin` all map to the
+   studio's `admin` role today (`lib/cms/roles.ts`).
+4. Create, edit, delete, or flip a file between active and inactive. Inactive
+   entries stay in the repository but disappear from pages, search and the sitemap.
+
+Optional public overrides, inlined at build time:
+
+| Variable | Default |
+| --- | --- |
+| `NEXT_PUBLIC_CMS_REPOSITORY` | `Drummas/SAVR_WIKI` |
+| `NEXT_PUBLIC_CMS_BRANCH` | `main` |
+
+Revoking the GitHub token is how you sign an editor out; there is no server-side
+session to clear. If you want a review step, protect `main` and let studio commits
+arrive as pull requests.
+
+## 6. Decap CMS production setup
 
 Local editing already works:
 
@@ -118,7 +146,7 @@ Decap uses GitHub repository permissions. Editors need write access to the repos
 7. Open the live page on mobile and desktop.
 8. Verify the change actually renders — a successful CMS save is not proof of a successful deploy.
 
-## 6. Content uploads
+## 7. Content uploads
 
 Decap saves images to `public/images/uploads` and writes the public path `/images/uploads/...` into the content file. Keep that folder in Git. The generated gallery assets in `public/images/gallery` are placeholders; do not mistake them for official game imagery.
 
@@ -129,7 +157,7 @@ Image guidance:
 - Avoid personal information in player names
 - Add caption, category and tags in the CMS
 
-## 7. Rebuild triggers
+## 8. Rebuild triggers
 
 Any CMS publish commits to the default branch. Vercel and Cloudflare Pages rebuild automatically. If you edit files directly, run `npm run build` and deploy the resulting `out/` directory.
 
@@ -139,7 +167,7 @@ The alliance roster follows the server clock: `.github/workflows/refresh-roster.
 
 Calendar updates require a rebuild because the site is static. The calendar JSON is read at build time. If you need instant in-browser calendar editing without a deploy, that is a future Supabase/member-portal feature, not part of the static build.
 
-## 8. Custom domain and SEO
+## 9. Custom domain and SEO
 
 1. Add the custom domain in the host dashboard.
 2. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin.
@@ -151,7 +179,7 @@ Calendar updates require a rebuild because the site is static. The calendar JSON
    - `/robots.txt` references the correct sitemap
 5. Submit the sitemap to Google Search Console if desired.
 
-## 9. Troubleshooting
+## 10. Troubleshooting
 
 | Symptom | Check |
 | --- | --- |
@@ -165,6 +193,6 @@ Calendar updates require a rebuild because the site is static. The calendar JSON
 | Calendar times look shifted | Data is stored on the in-game clock (`UTC-2`) and re-labelled live. Check the visitor's clock setting (server vs local offset), `SERVER_OFFSET` in `lib/time.ts`, and the ISO string in the JSON |
 | Stale page after publishing | Wait for the static build; check the host's deployment log |
 
-## 10. Taking the site offline
+## 11. Taking the site offline
 
 Do not delete content to stop serving it. Use the hosting provider's domain/pause controls or unpublish the deployment. The repo remains the source of truth.

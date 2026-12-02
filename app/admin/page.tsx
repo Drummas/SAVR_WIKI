@@ -12,6 +12,7 @@ import {
   Images,
   Layers,
   Lock,
+  NotebookPen,
   Radar,
   Settings,
   ShieldCheck,
@@ -31,6 +32,7 @@ import {
   getFaq,
   getGallery,
   getGuides,
+  getNotes,
   getSiteConfig,
   getStrategies,
 } from "@/lib/content";
@@ -49,23 +51,30 @@ const collections = [
   {
     name: "Event files",
     description: "Objectives, phases, rewards, checklists and visual walkthroughs.",
-    href: "/admin/cms/#/collections/events",
+    href: "/admin/studio/?collection=events",
     icon: Radar,
     accent: "text-primary",
   },
   {
     name: "Field guides",
     description: "Beginner-to-advanced progression, economy and combat manuals.",
-    href: "/admin/cms/#/collections/guides",
+    href: "/admin/studio/?collection=guides",
     icon: BookOpen,
     accent: "text-teal-300",
   },
   {
     name: "Strategy briefs",
     description: "Objectives, actions, requirements, metrics and failure modes.",
-    href: "/admin/cms/#/collections/strategies",
+    href: "/admin/studio/?collection=strategies",
     icon: Swords,
     accent: "text-warning",
+  },
+  {
+    name: "Field notes",
+    description: "Short tips, corrections and announcements, published straight from the studio.",
+    href: "/admin/studio/?collection=notes",
+    icon: NotebookPen,
+    accent: "text-teal-300",
   },
   {
     name: "Event calendar",
@@ -103,6 +112,7 @@ export default function AdminPage() {
     events: getEvents().length,
     guides: getGuides().length,
     strategies: getStrategies().length,
+    notes: getNotes().length,
     faq: getFaq().length,
     calendar: getCalendarEvents().length,
     gallery: getGallery().length,
@@ -133,6 +143,7 @@ export default function AdminPage() {
             { label: "Event files", value: counts.events, href: "/events/" },
             { label: "Field guides", value: counts.guides, href: "/guides/" },
             { label: "Strategy briefs", value: counts.strategies, href: "/strategies/" },
+            { label: "Field notes", value: counts.notes, href: "/notes/" },
             { label: "Calendar entries", value: counts.calendar, href: "/calendar/" },
             { label: "FAQ answers", value: counts.faq, href: "/faq/" },
             { label: "Gallery images", value: counts.gallery, href: "/gallery/" },
@@ -184,9 +195,8 @@ export default function AdminPage() {
             </h2>
           </div>
           <Button asChild size="lg">
-            {/* Decap lives in /public, so there is no RSC payload to prefetch. */}
-            <Link href="/admin/cms/" prefetch={false}>
-              <ExternalLink className="size-4" /> Launch Decap CMS
+            <Link href="/admin/studio/">
+              Open content studio <ArrowRight className="size-4" />
             </Link>
           </Button>
         </div>
@@ -325,7 +335,7 @@ export default function AdminPage() {
             </ul>
             <Button asChild variant="outline" size="sm" className="mt-4">
               <Link href="/admin/cms/" prefetch={false}>
-                Open studio <ExternalLink className="size-3.5" />
+                Open Decap <ExternalLink className="size-3.5" />
               </Link>
             </Button>
           </div>
@@ -401,8 +411,8 @@ export default function AdminPage() {
                 </a>
               </Button>
               <Button asChild>
-                <Link href="/admin/cms/" prefetch={false}>
-                  Open studio
+                <Link href="/admin/studio/">
+                  Open content studio
                 </Link>
               </Button>
             </div>

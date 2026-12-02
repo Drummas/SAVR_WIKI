@@ -12,6 +12,7 @@ export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 export type ContentType =
   | "event"
   | "guide"
+  | "note"
   | "hero"
   | "strategy"
   | "faq"
@@ -27,6 +28,11 @@ export interface BaseContent {
   featured: boolean;
   order: number;
   heroImage?: string;
+  /**
+   * `false` hides the item everywhere: listings, detail routes, search, sitemap.
+   * The content studio flips this instead of deleting an entry.
+   */
+  active: boolean;
 }
 
 export interface SchedulePhase {
@@ -131,6 +137,20 @@ export interface Strategy extends BaseContent {
   mistakes: string[];
   metrics: { label: string; value: string; note?: string }[];
   related: string[];
+  body: string;
+}
+
+export type NoteKind = "Article" | "Tip" | "Announcement";
+
+/**
+ * Free-form prose that does not need its own template: short tips, patch notes,
+ * announcements. One route pair (`/notes/`, `/notes/[slug]/`) covers every kind,
+ * so the studio can publish a new note without shipping a new page type.
+ */
+export interface Note extends BaseContent {
+  kind: NoteKind;
+  category: string;
+  author: string;
   body: string;
 }
 

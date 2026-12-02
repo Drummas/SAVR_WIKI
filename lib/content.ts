@@ -14,6 +14,8 @@ import type {
   GiftCodeConfig,
   Guide,
   GuideStep,
+  Note,
+  NoteKind,
   ResourceRequirement,
   RewardRow,
   SchedulePhase,
@@ -131,6 +133,10 @@ function resourceRows(value: unknown): ResourceRequirement[] {
     }));
 }
 
+function noteKind(value: unknown): NoteKind {
+  return value === "Tip" || value === "Announcement" ? value : "Article";
+}
+
 function baseFrom(slug: string, data: Record<string, unknown>): BaseContent {
   return {
     slug,
@@ -141,6 +147,8 @@ function baseFrom(slug: string, data: Record<string, unknown>): BaseContent {
     featured: bool(data.featured),
     order: number(data.order),
     heroImage: string(data.heroImage) || undefined,
+    // Unset means published: only an explicit `active: false` hides an entry.
+    active: data.active === undefined ? true : bool(data.active, true),
   };
 }
 
@@ -190,6 +198,7 @@ export function getEvents(): GameEvent[] {
       walkthrough: walkthrough(data.walkthrough),
       body,
     }))
+    .filter((event) => event.active)
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   return eventCache;
 }
@@ -217,6 +226,7 @@ export function getGuides(): Guide[] {
       related: stringArray(data.related),
       body,
     }))
+    .filter((guide) => guide.active)
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   return guideCache;
 }
@@ -251,12 +261,41 @@ export function getStrategies(): Strategy[] {
       related: stringArray(data.related),
       body,
     }))
+    .filter((strategy) => strategy.active)
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   return strategyCache;
 }
 
 export function getStrategy(slug: string): Strategy | undefined {
   return getStrategies().find((strategy) => strategy.slug === slug);
+}
+
+let noteCache: Note[] | null = null;
+
+/**
+ * The free-form collection behind `/notes/`. Sorted by `order`, then newest
+ * first so a freshly published tip appears at the top without renumbering.
+ */
+export function getNotes(): Note[] {
+  if (noteCache) return noteCache;
+  noteCache = readMdxFolder("notes")
+    .map(({ slug, data, body }) => ({
+      ...baseFrom(slug, data),
+      kind: noteKind(data.kind),
+      category: string(data.category, "Field note"),
+      author: string(data.author),
+      body,
+    }))
+    .filter((note) => note.active)
+    .sort(
+      (a, b) =>
+        a.order - b.order || new Date(b.updated).getTime() - new Date(a.updated).getTime(),
+    );
+  return noteCache;
+}
+
+export function getNote(slug: string): Note | undefined {
+  return getNotes().find((note) => note.slug === slug);
 }
 
 let faqCache: FAQItem[] | null = null;
@@ -355,6 +394,7 @@ export function getAllSlugs() {
     events: getEvents().map((event) => event.slug),
     guides: getGuides().map((guide) => guide.slug),
     strategies: getStrategies().map((strategy) => strategy.slug),
+    notes: getNotes().map((note) => note.slug),
   };
 }
 

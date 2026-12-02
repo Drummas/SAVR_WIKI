@@ -32,7 +32,10 @@ function readFolder(folder) {
     });
 }
 
-for (const { slug, data, body } of readFolder("events")) {
+// `active: false` is the studio's unpublish switch; hidden entries leave the index.
+const published = (entries) => entries.filter(({ data }) => data.active !== false);
+
+for (const { slug, data, body } of published(readFolder("events"))) {
   const fields = [
     data.summary,
     data.objective,
@@ -59,7 +62,7 @@ for (const { slug, data, body } of readFolder("events")) {
   });
 }
 
-for (const { slug, data, body } of readFolder("guides")) {
+for (const { slug, data, body } of published(readFolder("guides"))) {
   const fields = [
     data.summary,
     data.overview,
@@ -84,7 +87,7 @@ for (const { slug, data, body } of readFolder("guides")) {
   });
 }
 
-for (const { slug, data, body } of readFolder("strategies")) {
+for (const { slug, data, body } of published(readFolder("strategies"))) {
   const fields = [
     data.summary,
     data.objective,
@@ -105,6 +108,21 @@ for (const { slug, data, body } of readFolder("strategies")) {
     category: data.category ?? "Strategies",
     tags: data.tags ?? [],
     content: stripMarkdown([...fields, body].filter(Boolean).join(" ")).slice(0, 6000),
+    date: data.updated,
+  });
+}
+
+for (const { slug, data, body } of published(readFolder("notes"))) {
+  const fields = [data.summary, data.kind, data.category, data.author, ...(data.tags ?? [])];
+  docs.push({
+    id: `note-${slug}`,
+    type: "note",
+    title: data.title ?? slug,
+    description: data.summary ?? "",
+    url: `/notes/${slug}/`,
+    category: data.category ?? "Field note",
+    tags: [...(data.tags ?? []), data.kind].filter(Boolean),
+    content: stripMarkdown([...fields, body].filter(Boolean).join(" ")).slice(0, 4000),
     date: data.updated,
   });
 }

@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ClockProvider } from "@/components/time/clock-provider";
-import { getSiteConfig } from "@/lib/content";
+import { getNotes, getSiteConfig } from "@/lib/content";
 import { EXPERIENCE_STORAGE_KEY, EXPERIENCES } from "@/lib/experience";
 import { siteUrl, websiteSchema } from "@/lib/seo";
 import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY } from "@/lib/themes";
@@ -122,6 +122,8 @@ const experienceScript = `(function(){try{var ids=${JSON.stringify(
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const site = getSiteConfig();
+  // The Notes section only takes a header slot once something is published.
+  const hasNotes = getNotes().length > 0;
 
   return (
     <html
@@ -141,7 +143,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <a href="#main" className="skip-link">
                   Skip to content
                 </a>
-                <SiteHeader server={site.server} />
+                <SiteHeader server={site.server} notes={hasNotes} />
                 <main id="main" className="min-h-[60vh]">
                   {children}
                 </main>

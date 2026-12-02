@@ -9,6 +9,7 @@ export interface SearchIndex {
 export const typeLabels: Record<ContentType, string> = {
   event: "Event",
   guide: "Guide",
+  note: "Note",
   hero: "Hero",
   strategy: "Strategy",
   faq: "FAQ",
@@ -19,6 +20,7 @@ export const typeLabels: Record<ContentType, string> = {
 export const typeOrder: ContentType[] = [
   "event",
   "guide",
+  "note",
   "hero",
   "strategy",
   "faq",
@@ -52,11 +54,12 @@ export function searchDocs(
     const order: Record<ContentType, number> = {
       event: 0,
       guide: 1,
-      hero: 2,
-      strategy: 3,
-      faq: 4,
-      calendar: 5,
-      image: 6,
+      note: 2,
+      hero: 3,
+      strategy: 4,
+      faq: 5,
+      calendar: 6,
+      image: 7,
     };
     return filtered
       .map((doc) => ({ doc, score: 0 }))
@@ -114,6 +117,7 @@ export function searchDocs(
       const typeWeight: Record<ContentType, number> = {
         event: 8,
         guide: 7,
+        note: 6,
         hero: 6,
         strategy: 7,
         faq: 3,

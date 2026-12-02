@@ -18,7 +18,7 @@
       "id": "general-update",
       "category": "General Questions",
       "question": "How do we update the wiki?",
-      "answer": "Alliance leadership can edit MDX and JSON content through the content studio at /admin/cms/, or directly in the repository. The admin dashboard explains the workflow. Every page should carry an updated date and a source or verification note.",
+      "answer": "Alliance leadership can edit MDX and JSON content through the content studio at /admin/studio/, or directly in the repository. The admin dashboard explains the workflow. Every page should carry an updated date and a source or verification note.",
       "tags": ["admin", "editing", "content"]
     },
     {

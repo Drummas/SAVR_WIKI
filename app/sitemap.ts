@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { getEvents, getGuides, getStrategies, getSiteConfig } from "@/lib/content";
+import { getEvents, getGuides, getNotes, getStrategies, getSiteConfig } from "@/lib/content";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -17,6 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/gallery/", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/faq/", priority: 0.75, changeFrequency: "monthly" as const },
   ];
+
+  const notes = getNotes();
+  if (notes.length) {
+    staticRoutes.push({ path: "/notes/", priority: 0.6, changeFrequency: "weekly" as const });
+  }
 
   const updated = new Date(`${site.updated}T12:00:00Z`);
 
@@ -44,6 +49,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(`${strategy.updated}T12:00:00Z`),
       changeFrequency: "monthly" as const,
       priority: 0.78,
+    })),
+    ...notes.map((note) => ({
+      url: `${siteUrl}/notes/${note.slug}/`,
+      lastModified: new Date(`${note.updated}T12:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }

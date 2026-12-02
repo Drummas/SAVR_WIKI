@@ -82,6 +82,20 @@ export const primaryNav: NavItem[] = [
  * a new player opens daily and the questions page. Advanced pages still exist
  * and stay linked from the beginner home; they just stay out of the way.
  */
+export const notesNavItem: NavItem = { label: "Notes", href: "/notes/" };
+
+/**
+ * Notes join the header after `Strategies` only once leadership has published
+ * one; an empty section should not take a navigation slot.
+ */
+export function primaryNavWithNotes(includeNotes: boolean): NavItem[] {
+  if (!includeNotes) return primaryNav;
+  const items = [...primaryNav];
+  const index = items.findIndex((item) => item.href === "/strategies/");
+  items.splice(index + 1, 0, notesNavItem);
+  return items;
+}
+
 export const beginnerNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Guides", href: "/guides/" },
@@ -98,6 +112,7 @@ export const footerNav = [
       { label: "Field guides", href: "/guides/" },
       { label: "Hero roster", href: "/guides/know-your-heroes/" },
       { label: "Strategy hub", href: "/strategies/" },
+      { label: "Field notes", href: "/notes/" },
       { label: "AvA command", href: "/alliance-vs-alliance/" },
     ],
   },
@@ -115,7 +130,7 @@ export const footerNav = [
     heading: "Alliance",
     links: [
       { label: "Admin dashboard", href: "/admin/" },
-      { label: "Content studio", href: "/admin/cms/" },
+      { label: "Content studio", href: "/admin/studio/" },
       { label: "Contribute a guide", href: "/admin/#contributing" },
       { label: "Contact command", href: "/admin/#contact" },
     ],

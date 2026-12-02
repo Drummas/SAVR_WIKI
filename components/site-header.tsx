@@ -18,7 +18,7 @@ import { ClockMenu } from "@/components/time/clock-menu";
 import { useClock } from "@/components/time/clock-provider";
 import { LiveClock } from "@/components/time/live-clock";
 import { ServerDay } from "@/components/time/server-day";
-import { beginnerNav, primaryNav, type NavItem } from "@/lib/navigation";
+import { beginnerNav, primaryNavWithNotes, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href?: string) {
@@ -175,7 +175,7 @@ function NavFlyout({ item }: { item: NavItem }) {
   );
 }
 
-export function SiteHeader({ server }: { server: string }) {
+export function SiteHeader({ server, notes }: { server: string; notes: boolean }) {
   const pathname = usePathname();
   const clock = useClock();
   const { experience } = useExperience();
@@ -185,7 +185,7 @@ export function SiteHeader({ server }: { server: string }) {
     setMobileOpen(false);
   }, [pathname]);
 
-  const navItems = primaryNav.filter((item) => item.label !== "Home");
+  const navItems = primaryNavWithNotes(notes).filter((item) => item.label !== "Home");
   const starterNav = beginnerNav.filter((item) => item.label !== "Home");
 
   return (

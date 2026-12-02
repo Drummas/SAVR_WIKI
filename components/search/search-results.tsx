@@ -7,6 +7,7 @@ import {
   Crosshair,
   HelpCircle,
   ImageIcon,
+  NotebookPen,
   Radar,
   Swords,
   type LucideIcon,
@@ -20,6 +21,7 @@ import type { ContentType, SearchDoc } from "@/lib/types";
 export const searchTypeIcons: Record<ContentType, LucideIcon> = {
   event: Radar,
   guide: BookOpen,
+  note: NotebookPen,
   hero: Swords,
   strategy: Crosshair,
   faq: HelpCircle,

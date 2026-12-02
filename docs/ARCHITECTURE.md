@@ -149,7 +149,7 @@ A calculator can live at `/tools/[slug]/` as a client component. It should accep
 - Never expose a Supabase service-role key or Discord webhook in `NEXT_PUBLIC_*`.
 - Use RLS on every table, scoped by `alliance_id`.
 - Validate image uploads and keep public buckets limited to media.
-- Treat CMS/GitHub collaborator access as publication access.
+- Treat CMS/GitHub collaborator access as publication access. The integrated studio keeps the editor's GitHub token in that tab's `sessionStorage` only; it is never bundled, logged or committed, so a leaked token is revoked on GitHub rather than invalidated in code.
 - Escape user-generated content. MDX from the public web is executable content; only trusted editors should be able to submit MDX or raw HTML.
 - Use the official game's live screens as the source of truth; the wiki should display uncertainty rather than invent values.
 

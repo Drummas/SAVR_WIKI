@@ -12,7 +12,7 @@ import {
 import { CategoryIcon } from "@/components/category-icon";
 import { Badge } from "@/components/ui/badge";
 import { cn, formatDate } from "@/lib/utils";
-import type { GameEvent, Guide, Strategy } from "@/lib/types";
+import type { GameEvent, Guide, Note, Strategy } from "@/lib/types";
 
 function difficultyVariant(difficulty: string) {
   if (difficulty === "Beginner") return "success" as const;
@@ -164,6 +164,42 @@ export function StrategyCard({
         <span className="flex items-center gap-1 text-[10px] font-medium text-primary">
           Brief <ArrowUpRight className="size-3" />
         </span>
+      </div>
+    </Link>
+  );
+}
+
+/** Short, dated entries from `/notes/` — tips, corrections and announcements. */
+export function NoteCard({ note, className }: { note: Note; className?: string }) {
+  return (
+    <Link
+      href={`/notes/${note.slug}/`}
+      className={cn(
+        "group relative flex h-full flex-col overflow-hidden rounded-md border border-border/80 bg-card/50 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-card/80",
+        className,
+      )}
+    >
+      <div className="flex items-center justify-between gap-2 border-b border-border/50 px-4 py-3">
+        <Badge variant="outline">{note.kind}</Badge>
+        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground/50">
+          {formatDate(note.updated)}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="font-display text-xl uppercase leading-tight tracking-wide text-foreground group-hover:text-primary-soft">
+          {note.title}
+        </h3>
+        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
+          {note.summary}
+        </p>
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/50 pt-3">
+          <span className="truncate font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground/60">
+            {note.category}
+          </span>
+          <span className="flex shrink-0 items-center gap-1 text-[10px] font-medium text-primary">
+            Read <ArrowUpRight className="size-3" />
+          </span>
+        </div>
       </div>
     </Link>
   );

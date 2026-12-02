@@ -359,6 +359,44 @@ Page titles, descriptions, canonical paths and OpenGraph images are generated fr
 6. Run `npm run build` to verify the route and search index.
 7. Open the page on mobile and desktop.
 
+## Field notes
+
+`content/notes/*.mdx` is the short-form collection behind `/notes/`. It carries the
+usual base fields (`title`, `summary`, `updated`, `tags`, `order`, `featured`,
+`active`) plus:
+
+```yaml
+kind: "Tip" # Article | Tip | Announcement
+category: "Field note"
+author: "Command"
+```
+
+Notes are for one correction, one tactic or one patch-day change. If the entry needs
+a walkthrough or a resource table, it belongs in a guide or a strategy brief instead.
+The header and footer links to `/notes/` only appear once at least one note is
+published, so an empty collection leaves the navigation untouched.
+
 ## Publishing without code
 
-Use `/admin/cms/`. The CMS fields map to the frontmatter above. For a new page, it creates the file in the right collection. The body markdown pane is available for longer prose; structured fields are safer for no-code editors.
+### Content studio
+
+`/admin/studio/` edits events, guides, strategies and notes in place. Sign in with a
+GitHub token that has **Contents: Read and write** on the repository; the studio
+commits through the GitHub API and the host rebuilds.
+
+- The field list for each collection lives in `lib/cms/collections.ts`. Add a field
+  there and it appears in the editor form; keys the schema does not list are
+  preserved on save.
+- Set **Active** to false to unpublish without deleting. Unset or `active: true` is
+  published. Inactive files are skipped by the page loaders, the search index and the
+  sitemap, and their routes 404.
+- Slugs are file names: lowercase, hyphenated, stable. Changing a slug breaks
+  existing links, so retire the file and create a new one instead.
+- Dates must stay quoted strings (`updated: "2026-12-02"`); the loader expects a
+  string, and an unquoted date parses as a timestamp.
+
+### Decap CMS
+
+Decap stays at `/admin/cms/` for the image library, calendar, gallery, FAQ and site
+settings, and for editors who want a full-screen form. It needs an OAuth proxy in
+production; see [docs/DEPLOYMENT.md](DEPLOYMENT.md).
