@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Goth crest">
+  <!--
+    Square crest: a gunmetal hexagon with a red inner rail and a crimson "G".
+    Used by the hero dossier bar and, on a plate, the app icons.
+  -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1c20" />
+      <stop offset="0.55" stop-color="#101013" />
+      <stop offset="1" stop-color="#050506" />
+    </linearGradient>
+    <linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5f66" />
+      <stop offset="0.4" stop-color="#e01b26" />
+      <stop offset="1" stop-color="#8c0b13" />
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.48" r="0.46">
+      <stop offset="0" stop-color="#e01b26" stop-opacity="0.42" />
+      <stop offset="1" stop-color="#e01b26" stop-opacity="0" />
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+  </defs>
+
+  <path d="M256 18 478 146v220L256 494 34 366V146Z" fill="url(#plate)" />
+  <path d="M256 18 478 146v220L256 494 34 366V146Z" fill="url(#halo)" />
+  <path d="M256 34 464 154v204L256 478 48 358V154Z" fill="none" stroke="#e01b26" stroke-opacity="0.55" stroke-width="3" />
+  <path d="M256 74 428 174v164L256 438 84 338V174Z" fill="none" stroke="#c8ccd2" stroke-opacity="0.16" stroke-width="2" />
+
+  <text
+    x="256"
+    y="344"
+    text-anchor="middle"
+    font-family="Impact, Haettenschweiler, 'Arial Black', sans-serif"
+    font-size="270"
+    fill="#e01b26"
+    filter="url(#soft)"
+    opacity="0.55"
+  >G</text>
+  <text
+    x="256"
+    y="344"
+    text-anchor="middle"
+    font-family="Impact, Haettenschweiler, 'Arial Black', sans-serif"
+    font-size="270"
+    fill="url(#gfill)"
+    stroke="#eef0f3"
+    stroke-opacity="0.14"
+    stroke-width="2"
+  >G</text>
+</svg>

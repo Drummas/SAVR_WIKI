@@ -81,7 +81,7 @@ ROSTER_FILE=./roster-test.tmp.json node scripts/refresh-roster.mjs
 {
   "updated": "2026-10-22",
   "source": "https://lastasylum.gg/en/leaderboard/alliance/50375557",
-  "alliance": { "name": "SavageRebelz", "tag": "SAVR", "server": 297, "members": 100 },
+  "alliance": { "name": "Goth", "tag": "GOTH", "server": 297, "members": 100 },
   "members": [
     {
       "name": "T-MoneyCanada",
@@ -104,8 +104,8 @@ ROSTER_FILE=./roster-test.tmp.json node scripts/refresh-roster.mjs
 
 ```json
 {
-  "allianceName": "Savage Rebelz",
-  "callsign": "SAVR",
+  "allianceName": "Goth",
+  "callsign": "GOTH",
   "server": "Server #297",
   "serverLaunch": "2026-07-26",
   "discordUrl": "https://discord.gg/…",
@@ -113,15 +113,15 @@ ROSTER_FILE=./roster-test.tmp.json node scripts/refresh-roster.mjs
 }
 ```
 
-Name and callsign are rendered together as `Savage Rebelz (SAVR)`. Keep the callsign short — it is used in the header subline, hero badge and app manifest.
+Name and callsign are rendered together as `Goth (GOTH)`. Keep the callsign short — it is used in the header subline, hero badge and app manifest.
 
 `serverLaunch` is the day the server opened, written as a server-clock calendar day (`YYYY-MM-DD`, midnight UTC-2). The top bar reads it as `Day 87 · OCTOBER 20, 2026`: the launch day is day 1, so a launch of `2026-07-26` reads day 1 that morning and day 87 on `2026-10-20`. The counter is computed in the browser and rolls over at server midnight, so a static build never freezes on an old day — move the date forward whenever the server relaunches.
 
 The visual identity is separate from the text identity:
 
-- **Alliance wordmark** — `public/brand/savr-wordmark-*` renders in the header, footer, mobile drawer, admin and OG art. Replace `assets/brand/savr-wordmark-source.jpg` with new lettering on a black background and run `npm run assets:brand`; the script knocks the background out and rebuilds the AVIF/webp set, the square crest and the app icons.
+- **Alliance wordmark** — `public/brand/goth-wordmark-*` renders in the header, footer, mobile drawer, admin and OG art. Replace `assets/brand/goth-wordmark-source.png` (transparent artwork) and run `npm run assets:brand`; the script trims the artwork and rebuilds the AVIF/webp set, the square crest and the app icons.
 - **Game wordmark** — `public/brand/la-wordmark-*` is the Last Asylum logo in the homepage hero only. Replace `assets/brand/last-asylum-wordmark-source.png` (transparent PNG) and run `npm run assets:logo`.
-- **Crest** — `public/brand/savr-mark.png` is the square badge in the hero dossier bar.
+- **Crest** — `public/brand/goth-mark.png` is the square badge in the hero dossier bar.
 - **Icons** — `app/icon.png`, `app/apple-icon.png` and the `public/icon-*.png` files all come from the alliance artwork.
 
 The alliance wordmark spells the callsign while the JSON supplies the full name used in prose, titles and metadata; keep the two in agreement so a rebrand updates copy and screenshots together.

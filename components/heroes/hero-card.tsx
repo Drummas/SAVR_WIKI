@@ -27,7 +27,7 @@ const roleIcons: Record<string, LucideIcon> = {
 /**
  * Hero cheat sheet. Mirrors the printed card layout the alliance passes around
  * — rank chip, name, role line, one-line summary, key skills, then the facts
- * that decide whether the hero is worth shards — restyled for the SAVR HUD.
+ * that decide whether the hero is worth shards — restyled for the Goth HUD.
  */
 export function HeroCard({ hero, code }: { hero: Hero; code?: string }) {
   const ArchetypeIcon = archetypeIcons[hero.archetype] ?? Sword;

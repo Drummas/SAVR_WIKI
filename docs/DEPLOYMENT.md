@@ -161,7 +161,7 @@ Calendar updates require a rebuild because the site is static. The calendar JSON
 | CMS cannot log in | OAuth proxy URL, callback URL, repository name and collaborator access |
 | Images missing | Path is case-sensitive on Linux hosts; confirm `/images/...` paths and file extensions |
 | Fonts fail at build | `next/font/google` requires network access during build; retry or swap to local fonts |
-| Theme resets or flashes on load | Theme is stored per browser in `localStorage` (`savr.theme`) and applied by an inline script in the root layout. A CSP that blocks inline scripts will skip the pre-paint step; the provider still applies the saved theme after hydration. Confirm the stored id matches `vivid`, `aurora` or `green` |
+| Theme resets or flashes on load | Theme is stored per browser in `localStorage` (`savr.theme`) and applied by an inline script in the root layout. A CSP that blocks inline scripts will skip the pre-paint step; the provider still applies the saved theme after hydration. Confirm the stored id matches `goth`, `vivid`, `aurora` or `green` |
 | Calendar times look shifted | Data is stored on the in-game clock (`UTC-2`) and re-labelled live. Check the visitor's clock setting (server vs local offset), `SERVER_OFFSET` in `lib/time.ts`, and the ISO string in the JSON |
 | Stale page after publishing | Wait for the static build; check the host's deployment log |
 

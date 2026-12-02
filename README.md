@@ -1,6 +1,6 @@
-# SAVR_WIKI — Savage Rebelz (SAVR) alliance field manual
+# SAVR_WIKI — Goth (GOTH) alliance field manual
 
-The alliance knowledge base for **Savage Rebelz (SAVR)** on **Server #297** of the mobile strategy game **Last Asylum: Plague**. One static Next.js site holding every event file, field guide, strategy brief, FAQ answer and planning window the alliance needs — with a local instant search index, a visual event calendar, a screenshot library, an installable PWA shell and a Decap CMS workflow so leadership can publish without touching code.
+The alliance knowledge base for **Goth (GOTH)** on **Server #297** of the mobile strategy game **Last Asylum: Plague**. One static Next.js site holding every event file, field guide, strategy brief, FAQ answer and planning window the alliance needs — with a local instant search index, a visual event calendar, a screenshot library, an installable PWA shell and a Decap CMS workflow so leadership can publish without touching code.
 
 **What it solves:** members stop guessing event windows. Each event page turns a schedule into an objective, a phase plan, a reward table, a checklist and the mistakes that cost points; the calendar shows where Survival Battle and Alliance Duel overlap so one action can feed two scoreboards; and the AvA command centre wires all of it into a six-day playbook.
 
@@ -129,17 +129,17 @@ npm run assets:brand   # alliance wordmark, crest and app icons
 npm run assets:logo    # the game's Last Asylum wordmark (homepage hero)
 ```
 
-The alliance generator reads `assets/brand/savr-wordmark-source.jpg` and writes:
+The alliance generator reads `assets/brand/goth-wordmark-source.png` (painted lettering, transparent) and `assets/brand/goth-mark-source.svg` (crest), and writes:
 
 | Output | Used by |
 | --- | --- |
-| `public/brand/savr-wordmark-420.avif` / `-840.avif` / `.webp` | header, footer, mobile drawer, admin, OG art |
-| `public/brand/savr-mark.png` | square crest in the hero dossier bar |
+| `public/brand/goth-wordmark-420.avif` / `-840.avif` / `.webp` | header, footer, mobile drawer, admin, OG art |
+| `public/brand/goth-mark.png` | square crest in the hero dossier bar |
 | `app/icon.png`, `app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `public/favicon-32.png` | browser tab, PWA install, home screen |
 
 The logo generator reads `assets/brand/last-asylum-wordmark-source.png` (transparent PNG) and writes `public/brand/la-wordmark-245.avif` / `-490.avif` / `.webp`, which appear only where the page refers to the game itself — the homepage hero lockup (`<BrandWordmark art="game" />`).
 
-To rebrand the alliance: drop the new artwork over `assets/brand/savr-wordmark-source.jpg` (black background, landscape lettering) and rerun `npm run assets:brand`. Keep the name/callsign in `data/site.json` in sync so the artwork and the text identity agree. To swap the game artwork, replace `assets/brand/last-asylum-wordmark-source.png` and run `npm run assets:logo`.
+To rebrand the alliance: replace `assets/brand/goth-wordmark-source.png` (landscape lettering, transparent) and `assets/brand/goth-mark-source.svg` (crest), then rerun `npm run assets:brand`. Keep the name/callsign in `data/site.json` in sync so the artwork and the text identity agree. To swap the game artwork, replace `assets/brand/last-asylum-wordmark-source.png` and run `npm run assets:logo`.
 
 The MDX body of event/guide/strategy files remains editable in the CMS markdown pane, but advanced visual components (`<Callout>`, `<Screenshot>`) are best left to the templated fields. See [docs/CONTENT.md](docs/CONTENT.md).
 
@@ -202,6 +202,7 @@ Three palettes ship with the site. **Vivid is the default**; the original neon p
 | --- | --- | --- | --- |
 | **Vivid** (default) | tangerine and magenta on warm ink | `#fa8c2d` | `#f0449c` |
 | **Aurora** | azure and violet over deep indigo | `#4898fe` | `#8b5cf6` |
+| **Goth** | black, steel and crimson, the alliance palette (default) | `#e01b26` | `#8b9099` |
 | **Neon** | spring green and emerald, the original Savage Rebelz palette | `#34e07f` | `#10b981` |
 
 Pick one from the palette chip in the top bar, or from the Appearance tiles in the mobile drawer. The choice is saved in `localStorage` under `savr.theme` and written to `<html data-theme="…">`; a tiny inline script in the root layout applies it before first paint, so a returning visitor never sees a flash of the wrong palette. The browser's `theme-color` bar is kept in step too.
@@ -217,7 +218,7 @@ Adding a fourth palette means adding one `[data-theme="…"]` block with the sam
 
 What deliberately does **not** move with the theme:
 
-- the SAVR wordmark and crest artwork, and their green glow;
+- the Goth wordmark and crest artwork, and their crimson glow;
 - hero class colours (red / blue / green) and the UR gold — defined as fixed `hero.*` values in `tailwind.config.ts`;
 - semantic status colours: `warning` amber, `success` green, `destructive` coral.
 

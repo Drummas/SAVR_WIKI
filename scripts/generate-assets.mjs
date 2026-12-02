@@ -11,18 +11,18 @@ fs.mkdirSync(galleryDir, { recursive: true });
 const siteConfig = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), "data", "site.json"), "utf8"),
 );
-const allianceStamp = `${siteConfig.allianceName.toUpperCase()} // ${siteConfig.callsign} OPS`;
+const allianceStamp = `${siteConfig.allianceName.toUpperCase()} // FIELD MANUAL`;
 
-/* Green-family tones: each category stays distinguishable on the SAVR theme. */
+/* Red and steel tones: each category stays distinguishable on the Goth theme. */
 const accents = {
-  Events: "#34e07f",
-  Heroes: "#a3e635",
-  Troops: "#5eead4",
-  Buildings: "#86efac",
-  Research: "#22d3ee",
-  "Alliance Activities": "#10b981",
-  Strategies: "#bef264",
-  "Battle Reports": "#f87171",
+  Events: "#e01b26",
+  Heroes: "#f87171",
+  Troops: "#a8aeb8",
+  Buildings: "#9ca3af",
+  Research: "#6b7280",
+  "Alliance Activities": "#dc2626",
+  Strategies: "#d1d5db",
+  "Battle Reports": "#b91c1c",
 };
 
 const images = [
@@ -459,21 +459,21 @@ for (const image of images) {
   fs.writeFileSync(path.join(galleryDir, `${image.id}.svg`), svg);
 }
 
-const wordmarkFile = path.join(process.cwd(), "assets", "brand", "savr-wordmark.png");
+const wordmarkFile = path.join(process.cwd(), "assets", "brand", "goth-wordmark.png");
 const wordmarkData = fs.existsSync(wordmarkFile)
   ? `data:image/png;base64,${fs.readFileSync(wordmarkFile).toString("base64")}`
   : null;
-const brandGreen = "#4ade80";
+const brandRed = "#e01b26";
 
 const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#080c0a" />
-      <stop offset="1" stop-color="#12181a" />
+      <stop offset="0" stop-color="#08080a" />
+      <stop offset="1" stop-color="#17171a" />
     </linearGradient>
     <radialGradient id="glow" cx="0.78" cy="0.24" r="0.72">
-      <stop offset="0" stop-color="${brandGreen}" stop-opacity="0.22" />
-      <stop offset="1" stop-color="${brandGreen}" stop-opacity="0" />
+      <stop offset="0" stop-color="${brandRed}" stop-opacity="0.22" />
+      <stop offset="1" stop-color="${brandRed}" stop-opacity="0" />
     </radialGradient>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity="0.08" />
@@ -484,23 +484,23 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w
   <rect width="1200" height="630" fill="url(#grid)" />
   ${
     wordmarkData
-      ? `<image xlink:href="${wordmarkData}" href="${wordmarkData}" x="64" y="46" width="380" height="132" preserveAspectRatio="xMinYMin meet" />`
+      ? `<image xlink:href="${wordmarkData}" href="${wordmarkData}" x="64" y="36" width="300" height="160" preserveAspectRatio="xMinYMin meet" />`
       : `<text x="64" y="150" fill="#f5f2ec" font-family="monospace" font-size="72" font-weight="700">${siteConfig.callsign}</text>`
   }
   <g font-family="'Arial Narrow', Arial, sans-serif">
-    <text x="64" y="248" fill="${brandGreen}" font-family="monospace" font-size="15" letter-spacing="4">${siteConfig.allianceName.toUpperCase()} (${siteConfig.callsign}) // ALLIANCE KNOWLEDGE BASE</text>
+    <text x="64" y="248" fill="${brandRed}" font-family="monospace" font-size="15" letter-spacing="4">${siteConfig.allianceName.toUpperCase()} (${siteConfig.callsign}) // ALLIANCE KNOWLEDGE BASE</text>
     <text x="64" y="342" fill="#f5f2ec" font-size="80" font-weight="700">LAST ASYLUM:</text>
-    <text x="64" y="424" fill="${brandGreen}" font-size="80" font-weight="700">PLAGUE</text>
+    <text x="64" y="424" fill="${brandRed}" font-size="80" font-weight="700">PLAGUE</text>
     <text x="64" y="478" fill="#c3c9cf" font-size="23" letter-spacing="2">EVENTS · STRATEGIES · OPTIMISATION · COORDINATION</text>
-    <path d="M64 512H800" stroke="${brandGreen}" stroke-opacity="0.55" />
+    <path d="M64 512H800" stroke="${brandRed}" stroke-opacity="0.55" />
     <text x="64" y="552" fill="#9aa4ad" font-family="monospace" font-size="16" letter-spacing="2">SURVIVAL BATTLE · ALLIANCE VS ALLIANCE · STATE OPS</text>
     <text x="64" y="592" fill="#5c6872" font-family="monospace" font-size="13" letter-spacing="2">FAN-MADE · VERIFY LIVE EVENT DATA IN-GAME</text>
-    <circle cx="1000" cy="330" r="150" fill="none" stroke="${brandGreen}" stroke-opacity="0.28" stroke-width="2" />
-    <circle cx="1000" cy="330" r="105" fill="none" stroke="${brandGreen}" stroke-opacity="0.18" stroke-width="2" />
-    <circle cx="1000" cy="330" r="52" fill="${brandGreen}" opacity="0.16" stroke="${brandGreen}" />
-    <path d="M1000 180V480M850 330H1150" stroke="${brandGreen}" stroke-opacity="0.22" />
-    <path d="M1000 330L1100 270" stroke="${brandGreen}" stroke-width="3" />
-    <circle cx="1100" cy="270" r="7" fill="${brandGreen}" />
+    <circle cx="1000" cy="330" r="150" fill="none" stroke="${brandRed}" stroke-opacity="0.28" stroke-width="2" />
+    <circle cx="1000" cy="330" r="105" fill="none" stroke="${brandRed}" stroke-opacity="0.18" stroke-width="2" />
+    <circle cx="1000" cy="330" r="52" fill="${brandRed}" opacity="0.16" stroke="${brandRed}" />
+    <path d="M1000 180V480M850 330H1150" stroke="${brandRed}" stroke-opacity="0.22" />
+    <path d="M1000 330L1100 270" stroke="${brandRed}" stroke-width="3" />
+    <circle cx="1100" cy="270" r="7" fill="${brandRed}" />
   </g>
 </svg>`;
 
@@ -511,7 +511,7 @@ await sharp(Buffer.from(ogSvg)).png().toFile(path.join(publicDir, "og.png"));
 const ogSvgPublic = wordmarkData
   ? ogSvg.replace(
       /<image[^>]*\/>/,
-      '<image xlink:href="brand/savr-wordmark.webp" href="brand/savr-wordmark.webp" x="64" y="46" width="380" height="132" preserveAspectRatio="xMinYMin meet" />',
+      '<image xlink:href="brand/goth-wordmark.webp" href="brand/goth-wordmark.webp" x="64" y="36" width="300" height="160" preserveAspectRatio="xMinYMin meet" />',
     )
   : ogSvg;
 fs.writeFileSync(path.join(publicDir, "og.svg"), ogSvgPublic);

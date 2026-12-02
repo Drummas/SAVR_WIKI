@@ -378,7 +378,7 @@ export default function AdminPage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <BrandWordmark
-                className="hidden h-11 w-auto shrink-0 drop-shadow-[0_0_16px_rgba(74,222,128,0.2)] sm:block"
+                className="hidden h-11 w-auto shrink-0 drop-shadow-[0_0_16px_rgba(224,27,38,0.26)] sm:block"
                 sizes="180px"
               />
               <div>

@@ -3,10 +3,10 @@ import { BrandWordmark } from "@/components/brand-wordmark";
 import { cn } from "@/lib/utils";
 
 const heights = {
-  sm: "h-7",
-  md: "h-9",
-  lg: "h-12",
-  xl: "h-16",
+  sm: "h-8",
+  md: "h-11",
+  lg: "h-14",
+  xl: "h-20",
 } as const;
 
 export function BrandMark({
@@ -21,9 +21,9 @@ export function BrandMark({
   return (
     <span className={cn("flex min-w-0 flex-col items-start gap-1.5", className)}>
       <BrandWordmark
-        className={cn(heights[size], "drop-shadow-[0_0_14px_rgba(74,222,128,0.22)]")}
+        className={cn(heights[size], "drop-shadow-[0_0_14px_rgba(224,27,38,0.28)]")}
         sizes={
-          size === "xl" ? "(min-width: 640px) 320px, 260px" : "(min-width: 1024px) 150px, 120px"
+          size === "xl" ? "(min-width: 640px) 340px, 280px" : "(min-width: 1024px) 110px, 92px"
         }
       />
       {!compact && (
@@ -35,17 +35,17 @@ export function BrandMark({
   );
 }
 
-/** Square "S" crest used where the full wordmark would not fit. */
+/** Square "G" crest used where the full wordmark would not fit. */
 export function BrandCrest({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-emerald-400/25 bg-[#07100b]",
+        "relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-primary/30 bg-[#08080a]",
         className,
       )}
     >
       <img
-        src="/brand/savr-mark.png"
+        src="/brand/goth-mark.png"
         alt=""
         aria-hidden="true"
         width={192}

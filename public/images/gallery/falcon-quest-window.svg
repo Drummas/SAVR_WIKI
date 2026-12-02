@@ -6,8 +6,8 @@
         <stop offset="1" stop-color="#121417" />
       </linearGradient>
       <radialGradient id="glow" cx="0.72" cy="0.45" r="0.6">
-        <stop offset="0" stop-color="#10b981" stop-opacity="0.20" />
-        <stop offset="1" stop-color="#10b981" stop-opacity="0" />
+        <stop offset="0" stop-color="#dc2626" stop-opacity="0.20" />
+        <stop offset="1" stop-color="#dc2626" stop-opacity="0" />
       </radialGradient>
       <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
         <path d="M48 0H0V48" fill="none" stroke="#94a3b8" stroke-opacity="0.055" stroke-width="1" />
@@ -23,14 +23,14 @@
     <path d="M0 72H1600" stroke="#94a3b8" stroke-opacity="0.12" />
     <path d="M0 760H1600" stroke="#94a3b8" stroke-opacity="0.12" />
     <g font-family="'Arial Narrow', Arial, sans-serif">
-      <text x="64" y="48" fill="#10b981" font-family="monospace" font-size="15" letter-spacing="4">FIELD IMAGE // ALN-002</text>
+      <text x="64" y="48" fill="#dc2626" font-family="monospace" font-size="15" letter-spacing="4">FIELD IMAGE // ALN-002</text>
       <text x="1536" y="48" fill="#94a3b8" font-family="monospace" font-size="13" letter-spacing="3" text-anchor="end">ALLIANCE ACTIVITIES</text>
       <text x="64" y="700" fill="#f5f2ec" font-size="74" font-weight="700" letter-spacing="2">FALCON QUEST</text>
       <text x="66" y="748" fill="#9aa4ad" font-family="monospace" font-size="20" letter-spacing="1">CLAIM SYNCHRONISATION</text>
       <text x="1536" y="880" fill="#5c6872" font-family="monospace" font-size="12" letter-spacing="2" text-anchor="end">REFERENCE PLACEHOLDER · REPLACE WITH IN-GAME CAPTURE</text>
-      <text x="64" y="880" fill="#5c6872" font-family="monospace" font-size="12" letter-spacing="2">SAVAGE REBELZ // SAVR OPS</text>
+      <text x="64" y="880" fill="#5c6872" font-family="monospace" font-size="12" letter-spacing="2">GOTH // FIELD MANUAL</text>
     </g>
-    <g stroke="#10b981" stroke-opacity="0.8">
+    <g stroke="#dc2626" stroke-opacity="0.8">
       <path d="M64 88h34M64 88v34" fill="none" />
       <path d="M1536 720h-34M1536 720v34" fill="none" />
     </g>
@@ -43,17 +43,17 @@
             <line x1="100" y1="92" x2="100" y2="188" stroke="rgba(148,163,184,0.25)" />
             <circle cx="100" cy="140" r="5" fill="rgba(148,163,184,0.25)" />
             <line x1="200" y1="92" x2="200" y2="188" stroke="rgba(148,163,184,0.25)" />
-            <circle cx="200" cy="140" r="10" fill="#10b981" />
+            <circle cx="200" cy="140" r="10" fill="#dc2626" />
             <line x1="300" y1="92" x2="300" y2="188" stroke="rgba(148,163,184,0.25)" />
             <circle cx="300" cy="140" r="5" fill="rgba(148,163,184,0.25)" />
             <line x1="400" y1="92" x2="400" y2="188" stroke="rgba(148,163,184,0.25)" />
-            <circle cx="400" cy="140" r="10" fill="#10b981" />
+            <circle cx="400" cy="140" r="10" fill="#dc2626" />
             <line x1="500" y1="92" x2="500" y2="188" stroke="rgba(148,163,184,0.25)" />
             <circle cx="500" cy="140" r="5" fill="rgba(148,163,184,0.25)" />
             <line x1="600" y1="92" x2="600" y2="188" stroke="rgba(148,163,184,0.25)" />
             <circle cx="600" cy="140" r="5" fill="rgba(148,163,184,0.25)" />
-          <rect x="190" y="90" width="220" height="42" fill="#10b981" opacity="0.18" stroke="#10b981" />
-          <text x="200" y="117" fill="#10b981" font-family="monospace" font-size="16">OVERLAP WINDOW</text>
+          <rect x="190" y="90" width="220" height="42" fill="#dc2626" opacity="0.18" stroke="#dc2626" />
+          <text x="200" y="117" fill="#dc2626" font-family="monospace" font-size="16">OVERLAP WINDOW</text>
           <text x="0" y="240" fill="rgba(148,163,184,0.25)" font-family="monospace" font-size="14">DAY 1</text>
           <text x="300" y="240" fill="rgba(148,163,184,0.25)" font-family="monospace" font-size="14">DAY 4</text>
           <text x="580" y="240" fill="rgba(148,163,184,0.25)" font-family="monospace" font-size="14">DAY 7</text>

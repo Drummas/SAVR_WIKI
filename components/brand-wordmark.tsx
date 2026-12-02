@@ -2,12 +2,12 @@ import { cn } from "@/lib/utils";
 import siteConfig from "@/data/site.json";
 
 const artwork = {
-  /** The alliance's own SAVR lettering — the default everywhere. */
+  /** The alliance's own GOTH lettering — the default everywhere. */
   alliance: {
-    avif: "/brand/savr-wordmark-420.avif 420w, /brand/savr-wordmark-840.avif 840w",
-    src: "/brand/savr-wordmark.webp",
+    avif: "/brand/goth-wordmark-420.avif 420w, /brand/goth-wordmark-840.avif 840w",
+    src: "/brand/goth-wordmark.webp",
     width: 840,
-    height: 292,
+    height: 470,
     alt: `${siteConfig.allianceName} (${siteConfig.callsign})`,
   },
   /** The game's wordmark — used where the guide refers to Last Asylum itself. */
@@ -29,7 +29,7 @@ const artwork = {
  */
 export function BrandWordmark({
   className,
-  sizes = "(min-width: 1024px) 140px, 110px",
+  sizes = "(min-width: 1024px) 96px, 84px",
   art = "alliance",
   alt,
 }: {

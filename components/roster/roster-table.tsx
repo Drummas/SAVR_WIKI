@@ -61,7 +61,7 @@ export function RosterTable({ members }: { members: AllianceMember[] }) {
     <div className="overflow-x-auto">
       <table className="w-full min-w-[900px] border-collapse text-left">
         <caption className="sr-only">
-          Savage Rebelz alliance roster with player, total might, total hero might, hero highest
+          Goth alliance roster with player, total might, total hero might, hero highest
           might, kills, sanctuary and joined date. Select a column header to sort. A dash marks a
           hero might stat the source does not publish for that player.
         </caption>

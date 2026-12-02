@@ -18,11 +18,46 @@
    * Hero class colours and the UR gold are deliberately absent: they carry
    * meaning, so they are fixed values in tailwind.config.ts instead.
    *
- * Theme selection lives on <html data-theme="…">. "green" (shown as Neon) is
- * the original Savage Rebelz palette, "vivid" (the default) trades it for
- * tangerine and magenta, and "aurora" for azure and violet.
+ * Theme selection lives on <html data-theme="…">. "goth" (the default) is the
+ * alliance's black, steel and crimson palette; "green" (shown as Neon) is the
+ * original Savage Rebelz palette, "vivid" trades it for tangerine and magenta,
+ * and "aurora" for azure and violet.
    */
   :root,
+  [data-theme="goth"] {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 93%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 357 78% 50%;
+    --primary-foreground: 0 0% 6%;
+    --primary-soft: 356 88% 78%;
+    --primary-rgb: 224 27 38;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 88%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 220 7% 62%;
+    --accent-foreground: 0 0% 8%;
+    --accent-rgb: 150 156 165;
+    --destructive: 8 78% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 22%;
+    --ring: 357 78% 50%;
+    --ink: 0 0% 3%;
+    --panel: 0 0% 9%;
+    --well: 0 0% 5.5%;
+    --grid-rgb: 148 150 158;
+    --gradient-from: 0 0% 97%;
+    --gradient-via: 356 88% 74%;
+    --gradient-to: 357 78% 46%;
+    --art-filter: grayscale(0.55) contrast(1.05);
+    --radius: 0.375rem;
+  }
+
   [data-theme="green"] {
     --background: 160 26% 4%;
     --foreground: 150 14% 92%;

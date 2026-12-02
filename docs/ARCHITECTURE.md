@@ -44,7 +44,7 @@ static.
 
 Fixed colour language lives outside the token sets: hero class colours and UR
 gold in `tailwind.config.ts`, removal status colours (`warning`, `success`,
-`destructive`), and the SAVR wordmark/crest artwork. Illustrations that follow
+`destructive`), and the Goth wordmark/crest artwork. Illustrations that follow
 the theme do so with the `--art-filter` / `.themed-art` filter rather than
 recoloured assets; remove that class from an image when a true-to-source
 capture matters more than a cohesive palette.

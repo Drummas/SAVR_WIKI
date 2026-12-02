@@ -62,7 +62,7 @@ export function BeginnerHome() {
       title: "The roster",
       href: "/roster/",
       icon: Users,
-      note: `Meet the ${roster.members.length} Savage Rebelz members`,
+      note: `Meet the ${roster.members.length} Goth members`,
     },
     {
       title: "Questions",

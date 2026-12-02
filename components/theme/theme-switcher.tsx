@@ -139,7 +139,7 @@ export function ThemePicker({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
 
   return (
-    <div role="group" aria-label="Theme" className={cn("grid grid-cols-3 gap-2", className)}>
+    <div role="group" aria-label="Theme" className={cn("grid grid-cols-2 gap-2", className)}>
       {THEMES.map((entry) => {
         const selected = entry.id === theme;
         return (

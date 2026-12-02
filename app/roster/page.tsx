@@ -11,11 +11,11 @@ import { breadcrumbSchema, buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Alliance Roster",
   description:
-    "The full Savage Rebelz (SAVR) roster: player, total might, total hero might, hero highest might, kills, sanctuary level and join date, refreshed every day at server reset.",
+    "The full Goth (GOTH) roster: player, total might, total hero might, hero highest might, kills, sanctuary level and join date, refreshed every day at server reset.",
   path: "/roster/",
   keywords: [
-    "Savage Rebelz roster",
-    "SAVR alliance members",
+    "Goth roster",
+    "GOTH alliance members",
     "Last Asylum alliance leaderboard",
     "server 297 alliance",
   ],
@@ -46,7 +46,7 @@ export default function RosterPage() {
       <PageHeader
         eyebrow={`Alliance · ${String(members.length).padStart(2, "0")} members`}
         title="The roster"
-        description="Every Savage Rebelz member on the alliance leaderboard, refreshed each day at server reset (00:00 on the in-game clock). Total might and kills are lifetime totals; hero might is read from each member's player page."
+        description="Every Goth member on the alliance leaderboard, refreshed each day at server reset (00:00 on the in-game clock). Total might and kills are lifetime totals; hero might is read from each member's player page."
         crumbs={[{ label: "Roster" }]}
       >
         <div className="flex flex-wrap items-center gap-2">

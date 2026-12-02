@@ -40,16 +40,16 @@ import {
 import { buildMetadata } from "@/lib/seo";
 import { serverTodayKey } from "@/lib/time";
 
-const pageTitle = "Savage Rebelz (SAVR) — Last Asylum: Plague Alliance Knowledge Base";
+const pageTitle = "Goth (GOTH) — Last Asylum: Plague Alliance Knowledge Base";
 
 const baseMetadata = buildMetadata({
   title: pageTitle,
   description:
-    "Events, strategies, optimisation and alliance coordination for Last Asylum: Plague. Survival Battle guides, Alliance vs Alliance scoring, event overlap planning, hero and resource development for Savage Rebelz (SAVR).",
+    "Events, strategies, optimisation and alliance coordination for Last Asylum: Plague. Survival Battle guides, Alliance vs Alliance scoring, event overlap planning, hero and resource development for Goth (GOTH).",
   path: "/",
   keywords: [
-    "Savage Rebelz",
-    "SAVR",
+    "Goth",
+    "GOTH",
     "alliance knowledge base",
     "Last Asylum events",
     "game wiki",

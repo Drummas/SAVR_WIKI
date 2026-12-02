@@ -13,6 +13,13 @@
  */
 export const THEMES = [
   {
+    id: "goth",
+    label: "Goth",
+    description: "Black, steel and crimson",
+    swatches: ["#e01b26", "#8b9099", "#0a0a0a"],
+    chrome: "#0a0a0a",
+  },
+  {
     id: "vivid",
     label: "Vivid",
     description: "Tangerine and magenta",
@@ -37,7 +44,7 @@ export const THEMES = [
 
 export type ThemeId = (typeof THEMES)[number]["id"];
 
-export const DEFAULT_THEME: ThemeId = "vivid";
+export const DEFAULT_THEME: ThemeId = "goth";
 
 export const THEME_STORAGE_KEY = "savr.theme";
 

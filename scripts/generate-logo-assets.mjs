@@ -10,7 +10,7 @@
  *   public/brand/la-wordmark.webp      webp fallback, 490px wide
  *
  * This is deliberately separate from `generate-brand-assets.mjs`, which builds
- * the alliance's own SAVR wordmark, crest and app icons. The game logo is only
+ * the alliance's own Goth wordmark, crest and app icons. The game logo is only
  * used where the guide refers to Last Asylum itself.
  *
  * Run with `npm run assets:logo` after replacing the source image.

@@ -6,8 +6,8 @@
         <stop offset="1" stop-color="#121417" />
       </linearGradient>
       <radialGradient id="glow" cx="0.72" cy="0.45" r="0.6">
-        <stop offset="0" stop-color="#34e07f" stop-opacity="0.20" />
-        <stop offset="1" stop-color="#34e07f" stop-opacity="0" />
+        <stop offset="0" stop-color="#e01b26" stop-opacity="0.20" />
+        <stop offset="1" stop-color="#e01b26" stop-opacity="0" />
       </radialGradient>
       <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
         <path d="M48 0H0V48" fill="none" stroke="#94a3b8" stroke-opacity="0.055" stroke-width="1" />
@@ -23,32 +23,32 @@
     <path d="M0 72H1600" stroke="#94a3b8" stroke-opacity="0.12" />
     <path d="M0 760H1600" stroke="#94a3b8" stroke-opacity="0.12" />
     <g font-family="'Arial Narrow', Arial, sans-serif">
-      <text x="64" y="48" fill="#34e07f" font-family="monospace" font-size="15" letter-spacing="4">FIELD IMAGE // EVT-001</text>
+      <text x="64" y="48" fill="#e01b26" font-family="monospace" font-size="15" letter-spacing="4">FIELD IMAGE // EVT-001</text>
       <text x="1536" y="48" fill="#94a3b8" font-family="monospace" font-size="13" letter-spacing="3" text-anchor="end">EVENTS</text>
       <text x="64" y="700" fill="#f5f2ec" font-size="74" font-weight="700" letter-spacing="2">SURVIVAL BATTLE</text>
       <text x="66" y="748" fill="#9aa4ad" font-family="monospace" font-size="20" letter-spacing="1">SIX-ROUND SCORING BOARD</text>
       <text x="1536" y="880" fill="#5c6872" font-family="monospace" font-size="12" letter-spacing="2" text-anchor="end">REFERENCE PLACEHOLDER · REPLACE WITH IN-GAME CAPTURE</text>
-      <text x="64" y="880" fill="#5c6872" font-family="monospace" font-size="12" letter-spacing="2">SAVAGE REBELZ // SAVR OPS</text>
+      <text x="64" y="880" fill="#5c6872" font-family="monospace" font-size="12" letter-spacing="2">GOTH // FIELD MANUAL</text>
     </g>
-    <g stroke="#34e07f" stroke-opacity="0.8">
+    <g stroke="#e01b26" stroke-opacity="0.8">
       <path d="M64 88h34M64 88v34" fill="none" />
       <path d="M1536 720h-34M1536 720v34" fill="none" />
     </g>
     
-        <g transform="translate(1050,430)" fill="none" stroke="#34e07f" stroke-width="2" opacity="0.8">
+        <g transform="translate(1050,430)" fill="none" stroke="#e01b26" stroke-width="2" opacity="0.8">
           <circle r="230" stroke="rgba(148,163,184,0.25)" />
           <circle r="170" stroke="rgba(148,163,184,0.25)" />
           <circle r="110" stroke="rgba(148,163,184,0.25)" />
           <circle r="48" />
-          <circle r="14" fill="#34e07f" stroke="none" />
+          <circle r="14" fill="#e01b26" stroke="none" />
           <path d="M-230 0H230M0 -230V230" stroke="rgba(148,163,184,0.25)" />
           <path d="M0 0L170 -112" stroke-width="3" />
           <path d="M0 0L-128 -136" stroke-dasharray="8 10" />
           <path d="M0 0L-70 176" stroke-dasharray="8 10" />
-          <circle cx="170" cy="-112" r="7" fill="#34e07f" stroke="none" />
-          <circle cx="-128" cy="-136" r="5" fill="#34e07f" stroke="none" opacity="0.7" />
+          <circle cx="170" cy="-112" r="7" fill="#e01b26" stroke="none" />
+          <circle cx="-128" cy="-136" r="5" fill="#e01b26" stroke="none" opacity="0.7" />
         </g>
-        <g transform="translate(1150,280)" fill="#34e07f" font-family="monospace" font-size="15" opacity="0.8">
+        <g transform="translate(1150,280)" fill="#e01b26" font-family="monospace" font-size="15" opacity="0.8">
           <text>SCAN 07</text>
           <text y="24">RANGE 240</text>
         </g>

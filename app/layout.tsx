@@ -32,17 +32,17 @@ const barlow = Barlow_Condensed({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Savage Rebelz (SAVR) — Last Asylum: Plague Field Manual",
-    template: "%s | Savage Rebelz (SAVR)",
+    default: "Goth (GOTH) — Last Asylum: Plague Field Manual",
+    template: "%s | Goth (GOTH)",
   },
   description:
-    "The Savage Rebelz (SAVR) alliance knowledge base for Last Asylum: Plague. Event breakdowns, Alliance vs Alliance scoring, Survival Battle overlap windows, visual walkthroughs and coordination plans.",
-  applicationName: "SAVR Field Manual",
-  authors: [{ name: "Savage Rebelz (SAVR)" }],
-  creator: "Savage Rebelz (SAVR)",
+    "The Goth (GOTH) alliance knowledge base for Last Asylum: Plague. Event breakdowns, Alliance vs Alliance scoring, Survival Battle overlap windows, visual walkthroughs and coordination plans.",
+  applicationName: "GOTH Field Manual",
+  authors: [{ name: "Goth (GOTH)" }],
+  creator: "Goth (GOTH)",
   keywords: [
-    "Savage Rebelz",
-    "SAVR",
+    "Goth",
+    "GOTH",
     "Last Asylum: Plague",
     "Last Asylum wiki",
     "Last Asylum guide",
@@ -59,22 +59,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
     url: "/",
-    siteName: "Savage Rebelz (SAVR) — Last Asylum Field Manual",
-    title: "Savage Rebelz (SAVR) — Last Asylum: Plague Field Manual",
+    siteName: "Goth (GOTH) — Last Asylum Field Manual",
+    title: "Goth (GOTH) — Last Asylum: Plague Field Manual",
     description:
-      "Events, strategies, optimisation and alliance coordination. Built mobile-first for Savage Rebelz (SAVR) members.",
+      "Events, strategies, optimisation and alliance coordination. Built mobile-first for Goth (GOTH) members.",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Savage Rebelz (SAVR) — Last Asylum: Plague field manual",
+        alt: "Goth (GOTH) — Last Asylum: Plague field manual",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Savage Rebelz (SAVR) — Last Asylum Field Manual",
+    title: "Goth (GOTH) — Last Asylum Field Manual",
     description: "Events, strategies, optimisation and alliance coordination.",
     images: ["/og.png"],
   },
@@ -90,13 +90,13 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "SAVR Ops",
+    title: "GOTH Ops",
     statusBarStyle: "black-translucent",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#120d18",
+  themeColor: "#0a0a0a",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
